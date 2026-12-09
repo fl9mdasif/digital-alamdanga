@@ -43,6 +43,7 @@ Read this fully before writing code. Full spec: `.claude/plans/` (Product Spec &
 
 Three tiers:
 - **Guest (no login):** browse, search, filter, view, call, WhatsApp, open map, submit an *anonymous* "wrong number" correction report.
+- **Admin dashboard login = email/password** (Supabase email auth → JWT). The super-admin is created from root `.env` (`SUPER_ADMIN_EMAIL`/`SUPER_ADMIN_PASSWORD`) via `npm run create-admin` in `/admin`, which sets `profiles.role='admin'`. App users still use Google.
 - **Registered user (Google sign-in):** all of the above **plus** submit own listings (business/প্রতিষ্ঠান, To-Let, tuition, any non-govt entry), manage own submissions, favorites.
 - **Admin:** full CRUD, approval queue, govt data entry, categories/areas/banners.
 
