@@ -22,7 +22,7 @@ Read this fully before writing code. Full spec: `.claude/plans/` (Product Spec &
 
 | Part | Tech |
 |---|---|
-| App | **Flutter** — Android first, iOS later |
+| App | **React Native + Expo** (TypeScript) — Android first, iOS later. Preview via Expo Go (phone) / `expo start --web`; release via EAS cloud build. (Chosen over Flutter because this dev machine's Smart App Control blocks Flutter's unsigned `impellerc.exe`.) |
 | Backend | **Supabase** — Postgres · Auth (**Google sign-in** for MVP1) · Storage · (Realtime + Edge Functions reserved for Phase 2) |
 | Admin | **Next.js** web dashboard |
 | Maps | Google Maps (location, directions, direct call) |
@@ -110,7 +110,7 @@ favorites       user_id · listing_id · created_at
 ## 7. Proposed repo layout
 
 ```
-/app         Flutter app (Android first)
+/app         React Native + Expo app (TypeScript, Expo Router)
 /admin       Next.js admin dashboard
 /supabase    migrations + seed (areas, categories) + RLS policies
 /data        seed Excels + import script + field dictionary/template
@@ -132,7 +132,7 @@ AGENT.md     this file
 
 ## 9. Phases & status
 
-- **Phase 0 — Foundation** *(next)*: Supabase project, schema + RLS, storage buckets, seed areas + categories, auth (Google + OTP/email), Flutter + Next.js scaffolds, import script + template Excel.
+- **Phase 0 — Foundation** *(done)*: Supabase schema + RLS + storage, seed areas + categories, admin email/password auth + create-admin, Expo + Next.js scaffolds. Remaining: import script + template Excel.
 - **Phase 1 — MVP1**: app screens (Home, Category, Detail, Search, To-Let, Auth, Add-listing, My submissions, correction report) + admin (govt CRUD, approval queue, categories/areas/banners, rentals mod, correction inbox, users) → Play Store launch.
 - **Phase 2 — Bike Haat**: realtime bidding, payment booking, inbox, double-booking prevention.
 - **Phase 3 — MVP2**: grocery / multi-vendor / delivery.
