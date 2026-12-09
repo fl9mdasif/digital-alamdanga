@@ -1,6 +1,7 @@
 import { requireAdmin } from "@/lib/auth";
 import { createClient } from "@/lib/supabase/server";
 import { Shell } from "@/components/Shell";
+import { ApprovalRow } from "./ApprovalRow";
 
 export const dynamic = "force-dynamic";
 
@@ -26,17 +27,12 @@ export default async function Approvals() {
                 <th className="p-3">Name</th>
                 <th className="p-3">Mobile</th>
                 <th className="p-3">Submitted</th>
+                <th className="p-3">Action</th>
               </tr>
             </thead>
             <tbody>
               {listings.map((l) => (
-                <tr key={l.id} className="border-t border-black/5">
-                  <td className="p-3">{l.name_bn || l.name_en}</td>
-                  <td className="p-3">{l.mobile}</td>
-                  <td className="p-3 text-[#6B7A72]">
-                    {new Date(l.created_at).toLocaleDateString()}
-                  </td>
-                </tr>
+                <ApprovalRow key={l.id} listing={l} />
               ))}
             </tbody>
           </table>
